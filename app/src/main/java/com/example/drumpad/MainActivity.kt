@@ -763,7 +763,7 @@ private fun StudioPanel(vm: DrumViewModel, onMidi: () -> Unit, onWav: () -> Unit
                     Button(onClick=onWav, modifier=Modifier.weight(1f)) { Text("EXPORT WAV") }
                 }
                 Text("MIDI channel: ${vm.midiChannel}", color=Muted, fontSize=12.sp)
-                Slider(value=vm.midiChannel.toFloat(), onValueChange={vm.setMidiChannel(it.toInt().coerceIn(1,16))}, valueRange=1f..16f, steps=14)
+                Slider(value=vm.midiChannel.toFloat(), onValueChange={vm.updateMidiChannel(it.toInt().coerceIn(1,16))}, valueRange=1f..16f, steps=14)
                 Text("Use channel 10 for General MIDI drum maps, or choose another channel for custom routing.", color=Muted, fontSize=10.sp)
             }
         }

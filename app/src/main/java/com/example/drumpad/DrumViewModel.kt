@@ -452,7 +452,7 @@ class DrumViewModel(app: Application) : AndroidViewModel(app) {
     fun selectSequencerPad(id: Int) { sequencerPad = id.coerceIn(0, pads.lastIndex) }
     fun setReverb(v: Float) { reverbAmount=v.coerceIn(0f,0.8f); engine.setEffects(reverbAmount,delayAmount); prefs.edit().putFloat("fx_reverb",reverbAmount).apply() }
     fun setDelay(v: Float) { delayAmount=v.coerceIn(0f,0.7f); engine.setEffects(reverbAmount,delayAmount); prefs.edit().putFloat("fx_delay",delayAmount).apply() }
-    fun setMidiChannel(v: Int) { midiChannel=v.coerceIn(1,16); prefs.edit().putInt("midi_channel",midiChannel).apply() }
+    fun updateMidiChannel(v: Int) { midiChannel=v.coerceIn(1,16); prefs.edit().putInt("midi_channel",midiChannel).apply() }
 
     fun startSequencer() {
         if (sequencerRunning) { sequencerRunning=false; sequencerJob?.cancel(); return }
