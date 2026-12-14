@@ -7,6 +7,8 @@ import kotlin.math.sin
 
 /** Standard MIDI File type-0 writer and PCM WAV renderer for recorded drum events. */
 object StudioTools {
+    private fun le32(v: Int): Int = ((v and 0xff) shl 24) or ((v and 0xff00) shl 8) or ((v ushr 8) and 0xff00) or (v ushr 24)
+    private fun le16(v: Int): Int = ((v and 0xff) shl 8) or ((v shr 8) and 0xff)
     data class Event(val timeMs: Long, val padId: Int, val velocity: Float)
 
     private fun note(type: PadType): Int = when (type) {
@@ -60,7 +62,7 @@ object StudioTools {
             }
         }
         val d=DataOutputStream(out); val dataBytes=frames*2
-        d.writeBytes("RIFF"); d.writeInt(Integer.reverseBytes(36+dataBytes)); d.writeBytes("WAVEfmt "); d.writeInt(Integer.reverseBytes(16)); d.writeShort(Short.reverseBytes(1)); d.writeShort(Short.reverseBytes(1)); d.writeInt(Integer.reverseBytes(sampleRate)); d.writeInt(Integer.reverseBytes(sampleRate*2)); d.writeShort(Short.reverseBytes(2)); d.writeShort(Short.reverseBytes(16)); d.writeBytes("data"); d.writeInt(Integer.reverseBytes(dataBytes))
-        mix.forEach { x -> val y=(x/(1f+kotlin.math.abs(x))).coerceIn(-1f,1f); d.writeShort(Short.reverseBytes((y*32767).toInt().toShort())) }; d.flush()
+        d.writeBytes("RIFF"); d.writeInt(le32(36+dataBytes)); d.writeBytes("WAVEfmt "); d.writeInt(le32(16)); d.writeShort(le16(1)); d.writeShort(le16(1)); d.writeInt(le32(sampleRate)); d.writeInt(le32(sampleRate*2)); d.writeShort(le16(2)); d.writeShort(le16(16)); d.writeBytes("data"); d.writeInt(le32(dataBytes))
+        mix.forEach { x -> val y=(x/(1f+kotlin.math.abs(x))).coerceIn(-1f,1f); d.writeShort(le16((y*32767).toInt())) }; d.flush()
     }
 }
